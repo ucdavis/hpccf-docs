@@ -26,7 +26,7 @@
           <link rel="icon" href="../../assets/HPCCF-logo.png">
         
       
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
     
     
       
@@ -34,7 +34,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.1d60cbd7.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.de7f2082.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.a45159b5.min.css">
@@ -418,10 +418,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-do-i-update-my-ssh-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I update my SSH key?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-use-multiple-ssh-keys" class="md-nav__link">
     <span class="md-ellipsis">
       
         Can I use multiple SSH keys?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-i-access-a-cluster-from-multiple-computers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I access a cluster from multiple computers?
       
     </span>
   </a>
@@ -2425,10 +2447,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-do-i-update-my-ssh-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I update my SSH key?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-use-multiple-ssh-keys" class="md-nav__link">
     <span class="md-ellipsis">
       
         Can I use multiple SSH keys?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-i-access-a-cluster-from-multiple-computers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I access a cluster from multiple computers?
       
     </span>
   </a>
@@ -2652,8 +2696,14 @@ of your home directory by default when it exits. Once installed, open its built-
 <p>The output will be a long string starting with <code>ssh-rsa</code>. Copy the entire line — this is what you paste into
 <a href="https://hippo.ucdavis.edu">HiPPO</a> when requesting an account.</p>
 <p>Once you have your public key, return to the <a href="../account-requests/">account request</a> page to submit it.</p>
+<h2 id="how-do-i-update-my-ssh-key">How do I update my SSH key?<a class="headerlink" href="#how-do-i-update-my-ssh-key" title="Permanent link">&para;</a></h2>
+<p>All SSH key updates are handled through <a href="https://hippo.ucdavis.edu">Hippo</a>. Select a cluster you are a member of and click the <code>Update SSH Key</code> button at the bottom. Even though this button only shows after you select a cluster, the same SSH key is used for all HPC@UCD clusters you have access to.</p>
+<p>See also: <a href="#how-do-i-access-a-cluster-from-multiple-computers">How do I access a cluster from multiple computers</a>.</p>
 <h2 id="can-i-use-multiple-ssh-keys">Can I use multiple SSH keys?<a class="headerlink" href="#can-i-use-multiple-ssh-keys" title="Permanent link">&para;</a></h2>
-<p>No. For security reasons, HPC@UCD does not allow a user to use multiple SSH keys. If you need to access your HPC account from multiple computers, you can securely transfer your SSH private key. The exact location and format depends on your OS and SSH program. Consult your local IT support if you need further assistance.</p>
+<p>No. For security reasons, HPC@UCD does not allow a user to use multiple SSH keys.</p>
+<p>See also: <a href="#how-do-i-access-a-cluster-from-multiple-computers">How do I access a cluster from multiple computers</a>.</p>
+<h2 id="how-do-i-access-a-cluster-from-multiple-computers">How do I access a cluster from multiple computers?<a class="headerlink" href="#how-do-i-access-a-cluster-from-multiple-computers" title="Permanent link">&para;</a></h2>
+<p>If you need to access your HPC account from multiple computers, you can securely transfer your SSH private key. The exact location and format depends on your OS and SSH program. Consult your local IT support if you need further assistance.</p>
 <h2 id="ssh-agent">SSH agent<a class="headerlink" href="#ssh-agent" title="Permanent link">&para;</a></h2>
 <p>If you set a passphrase on your SSH key (which we recommend), you will be prompted for it each time you connect.
 An SSH agent caches your passphrase for the duration of your local session so you only need to enter it once:</p>
@@ -2939,7 +2989,7 @@ shown in the error output (<code>ssh-keygen -f ...</code>). If they do not match
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "code": null, "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "navigation.instant", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest"], "search": {"options": {"baseUrl": "../..", "bundleUrl": "../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.19ace10b.min.js"></script>
+      <script src="../../assets/javascripts/bundle.50eacf89.min.js"></script>
       
         <script src="../../javascript/mathjax.js"></script>
       
