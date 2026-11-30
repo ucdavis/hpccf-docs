@@ -65,7 +65,7 @@ The output will be a long string starting with `ssh-rsa`. Copy the entire line â
 
 Once you have your public key, return to the [account request](account-requests.md) page to submit it.
 
-## How do I set or update my SSH key?
+## How do I update my SSH key?
 
 All SSH key updates are handled through [Hippo](https://hippo.ucdavis.edu). Select a cluster you are a member of and click the `Update SSH Key` button at the bottom. Even though this button only shows after you select a cluster, the same SSH key is used for all HPC@UCD clusters you have access to.
 
