@@ -65,6 +65,10 @@ The output will be a long string starting with `ssh-rsa`. Copy the entire line â
 
 Once you have your public key, return to the [account request](account-requests.md) page to submit it.
 
+## How do I set or update my SSH key?
+
+All SSH key updates are handled through [Hippo](https://hippo.ucdavis.edu). Select a cluster you are a member of and click the `Update SSH Key` button at the bottom. Even though this button only shows after you select a cluster, the same SSH key is used for all HPC@UCD clusters you have access to.
+
 ## Can I use multiple SSH keys?
 
 No. For security reasons, HPC@UCD does not allow a user to use multiple SSH keys. If you need to access your HPC account from multiple computers, you can securely transfer your SSH private key. The exact location and format depends on your OS and SSH program. Consult your local IT support if you need further assistance.
