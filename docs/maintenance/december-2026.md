@@ -8,17 +8,17 @@ Jobs that have a runtime longer than the current time until the start of the mai
 
 `(ReqNodeNotAvail, Reserved for maintenance)`
 
-Systems to be updated:
+Software to be updated:
 
-CernVM-FS (distributed file system for scientific modules)
-Slurm
-ZFS file system
-Linux Kernel
-NVMe drive firmware
-NFS updates
-Quobyte file system storage
-Nvidia GPU drivers
-Internal DHCPd and DNS
-FS7 storage server
+* CernVM-FS (distributed file system for scientific modules)
+* Slurm
+* ZFS file system
+* Linux Kernel
+* NVMe drive firmware
+* NFS updates
+* Quobyte file system storage
+* Nvidia GPU drivers
+* Internal DHCPd
+* FS7 storage server
 
 Stay tuned for updated information as the date approaches.
