@@ -37,30 +37,30 @@ An SSH key pair consists of two files: a **private key** (kept securely on your 
 To generate a key pair, open a terminal and run:
 
 ```
-ssh-keygen -t rsa -b 4096
+ssh-keygen -t ed25519
 ```
 
-The `-t rsa` flag specifies the RSA key type, and `-b 4096` sets the key length to 4096 bits.
+The `-t ed25519` flag forces the generation of the recommended SSH key type.
 
 You will be prompted with a few questions:
 
-1. **"Enter file in which to save the key"** — Press Enter to accept the default location (`~/.ssh/id_rsa`).
+1. **"Enter file in which to save the key"** — Press Enter to accept the default location (`~/.ssh/id_ed25519`).
    This is fine for most users.
 
 2. **"Enter passphrase"** — This is an optional password that protects your private key. We recommend setting one. You will be asked to enter it when you use your key.
 
 Once complete, you will have two files in your `~/.ssh/` directory:
 
-- `id_rsa` — your **private key**. Never share this file with anyone.
-- `id_rsa.pub` — your **public key**. This is what you submit to HPC@UCD.
+- `id_ed25519` — your **private key**. Never share this file with anyone.
+- `id_ed25519.pub` — your **public key**. This is what you submit to HPC@UCD.
 
 To view your public key, run:
 
 ```
-cat ~/.ssh/id_rsa.pub
+cat ~/.ssh/id_ed25519.pub
 ```
 
-The output will be a long string starting with `ssh-rsa`. Copy the entire line — this is what you paste into
+The output will be a long string starting with `ssh-ed25519`. Copy the entire line — this is what you paste into
 [HiPPO](https://hippo.ucdavis.edu) when requesting an account.
 
 Once you have your public key, return to the [account request](account-requests.md) page to submit it.
@@ -88,7 +88,7 @@ If you set a passphrase on your SSH key (which we recommend), you will be prompt
 An SSH agent caches your passphrase for the duration of your local session so you only need to enter it once:
 
 ```bash
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 ```
 
 On macOS, the SSH agent runs automatically and your passphrase can be saved to the system Keychain. On Linux,
@@ -96,7 +96,7 @@ you may need to start the agent manually:
 
 ```bash
 eval $(ssh-agent)
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 ```
 
 ## SSH config file
