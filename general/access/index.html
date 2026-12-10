@@ -2672,13 +2672,13 @@ of your home directory by default when it exits. Once installed, open its built-
 <h2 id="how-do-i-generate-an-ssh-key-pair">How do I generate an SSH key pair?<a class="headerlink" href="#how-do-i-generate-an-ssh-key-pair" title="Permanent link">&para;</a></h2>
 <p>An SSH key pair consists of two files: a <strong>private key</strong> (kept securely on your computer) and a <strong>public key</strong> (shared with HPC@UCD to grant you access). Think of the public key as a lock you give to the cluster, and the private key as the only key that opens it.</p>
 <p>To generate a key pair, open a terminal and run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh-keygen -t ed25519
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh-keygen -t ecdsa -b 384
 </code></pre></div>
-<p>The <code>-t ed25519</code> flag forces the generation of the recommended SSH key type.</p>
+<p>The <code>-t ecdsa -b 384</code> flags forces the generation of the NSA recommended SSH key type with the minimum recommended bit length.</p>
 <p>You will be prompted with a few questions:</p>
 <ol>
 <li>
-<p><strong>"Enter file in which to save the key"</strong> — Press Enter to accept the default location (<code>~/.ssh/id_ed25519</code>).
+<p><strong>"Enter file in which to save the key"</strong> — Press Enter to accept the default location (<code>~/.ssh/id_ecdsa</code>).
    This is fine for most users.</p>
 </li>
 <li>
@@ -2687,14 +2687,14 @@ of your home directory by default when it exits. Once installed, open its built-
 </ol>
 <p>Once complete, you will have two files in your <code>~/.ssh/</code> directory:</p>
 <ul>
-<li><code>id_ed25519</code> — your <strong>private key</strong>. Never share this file with anyone.</li>
-<li><code>id_ed25519.pub</code> — your <strong>public key</strong>. This is what you submit to HPC@UCD.</li>
+<li><code>id_ecdsa</code> — your <strong>private key</strong>. Never share this file with anyone.</li>
+<li><code>id_ecdsa.pub</code> — your <strong>public key</strong>. This is what you submit to HPC@UCD.</li>
 </ul>
 <p>To view your public key, run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cat ~/.ssh/id_ed25519.pub
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cat ~/.ssh/id_ecdsa.pub
 </code></pre></div>
-<p>The output will be a long string starting with <code>ssh-ed25519</code>. Copy the entire line — this is what you paste into
-<a href="https://hippo.ucdavis.edu">HiPPO</a> when requesting an account.</p>
+<p>The output will be a long string starting with <code>ecdsa-</code>. Copy the entire line — this is what you paste into
+<a href="https://hippo.ucdavis.edu">HiPPO</a> when requesting an account or updating your public key.</p>
 <p>Once you have your public key, return to the <a href="../account-requests/">account request</a> page to submit it.</p>
 <h2 id="how-do-i-update-my-ssh-key">How do I update my SSH key?<a class="headerlink" href="#how-do-i-update-my-ssh-key" title="Permanent link">&para;</a></h2>
 <p>All SSH key updates are handled through <a href="https://hippo.ucdavis.edu">Hippo</a>. Select a cluster you are a member of and click the <code>Update SSH Key</code> button at the bottom. Even though this button only shows after you select a cluster, the same SSH key is used for all HPC@UCD clusters you have access to.</p>
@@ -2707,12 +2707,12 @@ of your home directory by default when it exits. Once installed, open its built-
 <h2 id="ssh-agent">SSH agent<a class="headerlink" href="#ssh-agent" title="Permanent link">&para;</a></h2>
 <p>If you set a passphrase on your SSH key (which we recommend), you will be prompted for it each time you connect.
 An SSH agent caches your passphrase for the duration of your local session so you only need to enter it once:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-add<span class="w"> </span>~/.ssh/id_ecdsa
 </code></pre></div>
 <p>On macOS, the SSH agent runs automatically and your passphrase can be saved to the system Keychain. On Linux,
 you may need to start the agent manually:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">eval</span><span class="w"> </span><span class="k">$(</span>ssh-agent<span class="k">)</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ecdsa
 </code></pre></div>
 <h2 id="ssh-config-file">SSH config file<a class="headerlink" href="#ssh-config-file" title="Permanent link">&para;</a></h2>
 <p>Typing the full connection command every time quickly becomes tedious. You can create an SSH config file at
