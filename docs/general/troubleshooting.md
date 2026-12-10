@@ -9,7 +9,7 @@ The following clusters use SSH keys: Farm, Franklin, and Hive.
 If you connect to one of these and are asked for a password (as distinct from a passphrase for your key), your key is
 not being recognized. This is usually because of permissions or an unexpected filename. SSH expects your key to be one
 of a specific set of names. Unless you have specified something other than the default, this is probably going to be
-`$HOME/.ssh/id_ed25519`.
+`$HOME/.ssh/id_ecdsa`.
 
 If you specified a different name when generating your key, you can specify it like this:
 
@@ -21,7 +21,7 @@ If you kept the default value, your permissions should be set so that only you c
 `(-rw------- or 600)`. To ensure this is the case, you can do the following:
 
 ```bash
-chmod 600 $HOME/.ssh/id_ed25519
+chmod 600 $HOME/.ssh/id_ecdsa
 ```
 
 ## Common Slurm Scheduler Issues
