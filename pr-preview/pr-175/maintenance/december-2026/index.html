@@ -89,6 +89,11 @@
     <label class="md-overlay" for="__toc"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#software-changelog" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -1939,6 +1944,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    December 2026
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1955,6 +1978,95 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#software-changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software Changelog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Software Changelog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#renamed-and-relocated-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renamed and Relocated Modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#software-available-with-new-compilers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software Available with New Compilers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-versions-of-existing-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Versions of Existing Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2131,6 +2243,86 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#software-changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software Changelog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Software Changelog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#renamed-and-relocated-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renamed and Relocated Modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#software-available-with-new-compilers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software Available with New Compilers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-versions-of-existing-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Versions of Existing Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -2168,6 +2360,446 @@
 <li>FS7 storage server</li>
 </ul>
 <p>Stay tuned for updated information as the date approaches.</p>
+<h2 id="software-changelog">Software Changelog<a class="headerlink" href="#software-changelog" title="Permanent link">&para;</a></h2>
+<p>This is a major release, deployed during the December 2026 maintenance window. The whole central
+software stack has been rebuilt from scratch on Spack v1, and the module tree is now hierarchical:
+a module that depends on a compiler or an MPI only appears once that compiler or MPI is loaded. The
+<a href="../../software/modules/">Module System</a>
+documentation describes the hierarchy and has been rewritten for this release. Major changes are:</p>
+<ul>
+<li>The stack is now built with <code>gcc/13.5.0</code> (was <code>gcc/13.2.0</code>), and the MPI loaded at login is <code>openmpi/5.0.10</code> (was <code>openmpi/5.0.5</code>).</li>
+<li>Compiler and MPI suffixes are gone from module names. <code>hdf5/1.14.5%oneapi@2025.0.0</code> and <code>aspect/2.5.0+mpich-4.3.2</code> are now plain <code>hdf5/1.14.5</code> and <code>aspect/2.5.0</code>, and the build you get depends on the compiler and MPI you have loaded. Job scripts that load a suffixed name need to be updated.</li>
+<li><code>module spider</code> searches every level of the tree, and reports what to load to reach a module that <code>module avail</code> does not list.</li>
+<li>A full <code>nvhpc</code> library stack has been added next to the <code>gcc</code> and oneAPI stacks.</li>
+<li>Several modules have new names, and a few now need a different compiler or MPI loaded first; both are listed below.</li>
+</ul>
+<p>Only modules listed by <code>module avail</code> are covered here. Libraries that are installed purely as
+dependencies of other software are not.</p>
+<h3 id="renamed-and-relocated-modules">Renamed and Relocated Modules<a class="headerlink" href="#renamed-and-relocated-modules" title="Permanent link">&para;</a></h3>
+<p>The following modules have new names:</p>
+<table>
+<thead>
+<tr>
+<th>Old name</th>
+<th>New name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clang</code></td>
+<td><code>llvm</code></td>
+</tr>
+<tr>
+<td><code>oneapi</code></td>
+<td><code>intel-oneapi-compilers</code></td>
+</tr>
+<tr>
+<td><code>htseq</code></td>
+<td><code>py-htseq</code></td>
+</tr>
+<tr>
+<td><code>multiqc</code></td>
+<td><code>py-multiqc</code></td>
+</tr>
+<tr>
+<td><code>quast</code></td>
+<td><code>py-quast</code></td>
+</tr>
+</tbody>
+</table>
+<p>The following modules are no longer visible at login, because they need a compiler or MPI other
+than the defaults. Run the command in the second column first:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Run first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abyss/2.3.10</code></td>
+<td><code>module switch openmpi openmpi/4.1.8</code></td>
+</tr>
+<tr>
+<td><code>aspect/2.5.0</code> (the <code>mpich</code> build)</td>
+<td><code>module switch openmpi mpich</code></td>
+</tr>
+<tr>
+<td><code>bwa-mem2/2.3</code></td>
+<td><code>module load intel-oneapi-compilers-classic</code></td>
+</tr>
+<tr>
+<td><code>gromacs/2023.4</code>, <code>gromacs/2026.3</code></td>
+<td><code>module switch openmpi mpich</code></td>
+</tr>
+<tr>
+<td><code>megahit/1.2.9</code></td>
+<td><code>module load gcc/7.5.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="removed-software">Removed Software<a class="headerlink" href="#removed-software" title="Permanent link">&para;</a></h3>
+<p>The following software has been removed entirely:</p>
+<ul>
+<li><code>alphafold/2.3.2</code>: removed in favor of the AlphaFold 3 Apptainer distribution.</li>
+<li><code>apptainer/latest</code>: only the module is gone. The <code>apptainer</code> command is provided by the operating system and does not need a module.</li>
+</ul>
+<p>The following no longer have modules of their own. A build of each is still installed as a
+dependency of other software and can be loaded by name, for example <code>module load ffmpeg</code>, but its
+version is not fixed and can change without notice:</p>
+<ul>
+<li><code>bzip2/1.0.8</code></li>
+<li><code>ffmpeg/7.0.2</code></li>
+<li><code>gmap-gsnap/2018-07-04</code>, <code>gmap-gsnap/2023-07-20</code></li>
+<li><code>libsvm/323</code></li>
+<li><code>openssl/1.0.2u</code>, <code>openssl/1.1.1w</code>, <code>openssl/3.0.15</code>, <code>openssl/3.1.7</code>, <code>openssl/3.2.3</code>, <code>openssl/3.4.0</code></li>
+</ul>
+<p>The following versions have been removed in favor of newer ones:</p>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Available now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aocc/3.2.0</code></td>
+<td><code>aocc/4.2.0</code>, <code>aocc/5.0.0</code></td>
+</tr>
+<tr>
+<td><code>awscli/1.29.41</code></td>
+<td><code>awscli/1.45.40</code></td>
+</tr>
+<tr>
+<td><code>awscli-v2/2.15.53</code></td>
+<td><code>awscli-v2/2.35.16</code></td>
+</tr>
+<tr>
+<td><code>bwa-mem2/2.2.1</code></td>
+<td><code>bwa-mem2/2.3</code></td>
+</tr>
+<tr>
+<td><code>clang/19.1.3</code></td>
+<td><code>llvm/14.0.6</code>, <code>llvm/16.0.6</code>, <code>llvm/19.1.7</code>, <code>llvm/23.1.2</code></td>
+</tr>
+<tr>
+<td><code>cmake/3.3.1</code>, <code>cmake/3.10.3</code>, <code>cmake/3.16.9</code>, <code>cmake/3.28.1</code></td>
+<td><code>cmake/3.31.12</code>, <code>cmake/4.4.4</code></td>
+</tr>
+<tr>
+<td><code>code-server/4.12.0</code></td>
+<td><code>code-server/4.96.4</code></td>
+</tr>
+<tr>
+<td><code>coverm/0.6.1</code></td>
+<td><code>coverm/0.8.0</code></td>
+</tr>
+<tr>
+<td><code>dotnet-core-sdk/8.0.4</code></td>
+<td><code>dotnet-core-sdk/8.0.17</code></td>
+</tr>
+<tr>
+<td><code>gcc/13.2.0</code></td>
+<td><code>gcc/7.5.0</code>, <code>gcc/9.5.0</code>, <code>gcc/11.4.0</code>, <code>gcc/13.5.0</code>, <code>gcc/15.3.0</code></td>
+</tr>
+<tr>
+<td><code>ghostscript/10.03.1</code></td>
+<td><code>ghostscript/10.06.0</code></td>
+</tr>
+<tr>
+<td><code>gromacs/2022.3</code></td>
+<td><code>gromacs/2023.4</code>, <code>gromacs/2026.3</code></td>
+</tr>
+<tr>
+<td><code>hypre/2.31.0</code></td>
+<td><code>hypre/3.2.0</code></td>
+</tr>
+<tr>
+<td><code>interproscan/5.63-95.0</code></td>
+<td><code>interproscan/5.78-109.0</code></td>
+</tr>
+<tr>
+<td><code>lammps/20240829.1</code></td>
+<td><code>lammps/20260704</code></td>
+</tr>
+<tr>
+<td><code>m4/1.4.19</code></td>
+<td><code>m4/1.4.21</code></td>
+</tr>
+<tr>
+<td><code>nlopt/2.7.0</code></td>
+<td><code>nlopt/2.9.1</code></td>
+</tr>
+<tr>
+<td><code>nvhpc/22.9</code>, <code>nvhpc/24.1</code>, <code>nvhpc/24.9</code></td>
+<td><code>nvhpc/23.11</code>, <code>nvhpc/25.9</code></td>
+</tr>
+<tr>
+<td><code>oneapi/2025.0.0</code></td>
+<td><code>intel-oneapi-compilers/2023.2.4</code>, <code>intel-oneapi-compilers/2024.0.2</code>, <code>intel-oneapi-compilers/2025.2.1</code></td>
+</tr>
+<tr>
+<td><code>openmpi/4.1.5</code>, <code>openmpi/4.1.7</code>, <code>openmpi/5.0.5</code></td>
+<td><code>openmpi/4.1.8</code>, <code>openmpi/5.0.10</code></td>
+</tr>
+<tr>
+<td><code>paraview/5.11.2</code></td>
+<td><code>paraview/6.2.0</code></td>
+</tr>
+<tr>
+<td><code>perl/5.40.0</code></td>
+<td><code>perl/5.42.2</code></td>
+</tr>
+<tr>
+<td><code>plink/1.9-beta7.1</code></td>
+<td><code>plink/1.07</code>, <code>plink/1.9.2</code></td>
+</tr>
+<tr>
+<td><code>pmix/5.0.3</code></td>
+<td><code>pmix/4.2.9</code>, <code>pmix/5.0.10</code></td>
+</tr>
+<tr>
+<td><code>python/3.11.9</code></td>
+<td><code>python/3.14.5</code></td>
+</tr>
+<tr>
+<td><code>quantum-espresso/7.4</code></td>
+<td><code>quantum-espresso/7.6</code></td>
+</tr>
+<tr>
+<td><code>racon/1.4.3</code></td>
+<td><code>racon/1.5.0</code></td>
+</tr>
+<tr>
+<td><code>relion/5.0.0</code></td>
+<td><code>relion/4.0.1</code>, <code>relion/5.1.1</code>, <code>relion/5.1.1+cuda</code></td>
+</tr>
+<tr>
+<td><code>root/6.24.08</code></td>
+<td><code>root/6.40.04</code></td>
+</tr>
+<tr>
+<td><code>slurm/25-11-1-1</code>, <code>slurm/26-05-1-1</code>, <code>slurm/26-05-4-1</code></td>
+<td><code>slurm/26-11-0-1</code></td>
+</tr>
+<tr>
+<td><code>tcl/8.6.12</code></td>
+<td><code>tcl/8.6.17</code></td>
+</tr>
+<tr>
+<td><code>trilinos/15.0.0</code></td>
+<td><code>trilinos/17.2.1</code></td>
+</tr>
+<tr>
+<td><code>ucx/1.17.0</code></td>
+<td><code>ucx/1.22.0</code></td>
+</tr>
+<tr>
+<td><code>xerces-c/3.2.4</code></td>
+<td><code>xerces-c/3.3.0</code></td>
+</tr>
+<tr>
+<td><code>yq/4.44.3</code></td>
+<td><code>yq/4.53.3</code></td>
+</tr>
+</tbody>
+</table>
+<p>The oneAPI build of <code>imagemagick/7.1.1-39</code> has also been removed. The <code>gcc</code> build remains, and is
+visible whichever compiler is loaded.</p>
+<h3 id="software-available-with-new-compilers">Software Available with New Compilers<a class="headerlink" href="#software-available-with-new-compilers" title="Permanent link">&para;</a></h3>
+<p>The following compiler modules are new:</p>
+<ul>
+<li><code>gcc/13.5.0</code>, <code>gcc/15.3.0</code></li>
+<li><code>intel-oneapi-compilers/2025.2.1</code></li>
+<li><code>intel-oneapi-compilers-classic/2021.10.0</code>, the classic <code>icc</code>, <code>icpc</code> and <code>ifort</code> compilers</li>
+<li><code>llvm/19.1.7</code>, <code>llvm/23.1.2</code></li>
+<li><code>nvhpc/23.11</code>, <code>nvhpc/25.9</code></li>
+</ul>
+<p>Library stacks are built for three of them: <code>gcc/13.5.0</code>, <code>intel-oneapi-compilers/2025.2.1</code>, and
+<code>nvhpc/25.9</code>. The <code>nvhpc</code> stack is new; the old tree had only <code>openmpi</code> for NVHPC. The oneAPI stack
+replaces the one that was built with <code>oneapi/2025.0.0</code>. To use a stack, load its compiler and then
+run <code>module switch openmpi</code> to get the matching MPI, as described under
+<a href="../../software/modules/#switching-compilers-and-mpis">Switching Compilers and MPIs</a>.</p>
+<p>The following libraries are available with all three compilers:</p>
+<ul>
+<li><code>boost/1.84.0</code></li>
+<li><code>cgal/5.4.1</code></li>
+<li><code>eigen/3.4.0</code></li>
+<li><code>gmp/6.2.1</code></li>
+<li><code>gsl/2.7.1</code></li>
+<li><code>hwloc/2.11.1</code></li>
+<li><code>intel-oneapi-mkl/2022.2.1</code>, <code>intel-oneapi-mkl/2023.2.0</code>, <code>intel-oneapi-mkl/2024.0.0</code>, <code>intel-oneapi-mkl/2026.1.0</code></li>
+<li><code>intel-oneapi-tbb/2021.11.0</code></li>
+<li><code>libevent/2.1.12</code></li>
+<li><code>libszip/2.1.1</code></li>
+<li><code>libxc/6.1.0</code></li>
+<li><code>mpfr/4.2.0</code></li>
+<li><code>mpich/4.3.2</code></li>
+<li><code>netlib-lapack/3.11.0</code></li>
+<li><code>netlib-xblas/1.0.248</code></li>
+<li><code>nlohmann-json/3.11.2</code></li>
+<li><code>nlopt/2.9.1</code></li>
+<li><code>ntirpc/3.2</code></li>
+<li><code>openblas/0.3.23</code>, <code>openblas/0.3.34</code></li>
+<li><code>openmpi/4.1.8</code>, <code>openmpi/5.0.10</code></li>
+<li><code>pmix/4.2.9</code>, <code>pmix/5.0.10</code></li>
+<li><code>spglib/2.0.2</code></li>
+<li><code>ucx/1.22.0</code></li>
+<li><code>voropp/0.4.6</code></li>
+<li><code>xerces-c/3.3.0</code></li>
+<li><code>yaml-cpp/0.8.0</code>, <code>yaml-cpp/0.9.0</code></li>
+<li><code>zlib/1.2.13</code></li>
+</ul>
+<p>The following are also available with all three, and need the compiler's <code>openmpi/5.0.10</code> loaded as well:</p>
+<ul>
+<li><code>amdfftw/4.2</code>, <code>amdfftw/5.3</code></li>
+<li><code>fftw/3.3.10</code></li>
+<li><code>h5cpp/1.10.4-6</code></li>
+<li><code>h5z-zfp/1.1.1</code></li>
+<li><code>hdf5/1.14.3</code>, <code>hdf5/1.14.5</code>, <code>hdf5/2.2.0</code></li>
+<li><code>netcdf-c/4.9.2</code></li>
+<li><code>netcdf-cxx4/4.3.1</code></li>
+<li><code>netcdf-fortran/4.6.0</code></li>
+<li><code>plumed/2.8.2</code></li>
+</ul>
+<p>The following are new to the oneAPI stack:</p>
+<ul>
+<li><code>ctffind/4.1.14</code></li>
+<li><code>h5z-zfp/1.1.1</code></li>
+<li><code>mpich/4.3.2</code></li>
+<li><code>relion/5.1.1</code>, <code>relion/5.1.1+cuda</code>: AVX-512 builds that only run on newer CPUs. See the
+  <a href="../../software/cryoem/#module-variants">Cryo-EM</a>
+  documentation before using them.</li>
+<li><code>unblur/1.0.2</code></li>
+</ul>
+<h3 id="new-versions-of-existing-software">New Versions of Existing Software<a class="headerlink" href="#new-versions-of-existing-software" title="Permanent link">&para;</a></h3>
+<p>New compiler versions are listed in the previous section. The following versions have been added
+for software that was already installed:</p>
+<ul>
+<li><code>amdfftw/5.3</code></li>
+<li><code>awscli/1.45.40</code></li>
+<li><code>awscli-v2/2.35.16</code></li>
+<li><code>bwa-mem2/2.3</code></li>
+<li><code>cmake/3.31.12</code>, <code>cmake/4.4.4</code></li>
+<li><code>code-server/4.96.4</code></li>
+<li><code>coverm/0.8.0</code></li>
+<li><code>cuda/13.0.2</code></li>
+<li><code>dashing/1.0.3</code></li>
+<li><code>dotnet-core-sdk/8.0.17</code></li>
+<li><code>freebayes/1.3.9</code></li>
+<li><code>ghostscript/10.06.0</code></li>
+<li><code>go/1.27.1</code></li>
+<li><code>gromacs/2026.3</code></li>
+<li><code>hdf5/2.2.0</code></li>
+<li><code>hypre/3.2.0</code></li>
+<li><code>intel-oneapi-mkl/2026.1.0</code></li>
+<li><code>julia/1.13.4</code></li>
+<li><code>lammps/20260704</code></li>
+<li><code>m4/1.4.21</code></li>
+<li><code>nlopt/2.9.1</code></li>
+<li><code>openblas/0.3.34</code></li>
+<li><code>openjdk/25.0.2_10</code></li>
+<li><code>openmpi/4.1.8</code>, <code>openmpi/5.0.10</code></li>
+<li><code>parallel/20260922</code></li>
+<li><code>paraview/6.2.0</code></li>
+<li><code>perl/5.42.2</code></li>
+<li><code>plink/1.9.2</code></li>
+<li><code>pmix/5.0.10</code></li>
+<li><code>pythia8/8.317</code></li>
+<li><code>python/3.14.5</code></li>
+<li><code>quantum-espresso/7.6</code></li>
+<li><code>racon/1.5.0</code></li>
+<li><code>relion/5.1.1</code>, <code>relion/5.1.1+cuda</code></li>
+<li><code>root/6.40.04</code></li>
+<li><code>rust/1.100.1</code></li>
+<li><code>slurm/26-11-0-1</code></li>
+<li><code>tcl/8.6.17</code></li>
+<li><code>trilinos/17.2.1</code></li>
+<li><code>ucx/1.22.0</code></li>
+<li><code>xerces-c/3.3.0</code></li>
+<li><code>yaml-cpp/0.9.0</code></li>
+<li><code>yq/4.53.3</code></li>
+</ul>
+<h3 id="new-software">New Software<a class="headerlink" href="#new-software" title="Permanent link">&para;</a></h3>
+<p>The following software is entirely new:</p>
+<ul>
+<li><code>cplex/12.8.0</code></li>
+<li><code>deml/1.1.4</code></li>
+<li><code>doxygen/1.9.8</code></li>
+<li><code>gdl/1.1.1</code></li>
+<li><code>genie/3.6.2</code></li>
+<li><code>homer/4.11.1</code></li>
+<li><code>kaiju/1.6.2</code></li>
+<li><code>krakenuniq/1.0.4</code></li>
+<li><code>maker/3.01.04</code></li>
+<li><code>mash/2.3</code></li>
+<li><code>masurca/4.1.0</code></li>
+<li><code>metabat/2.15</code></li>
+<li><code>mothur/1.48.0</code></li>
+<li><code>motioncor2/1.5.0</code>, <code>motioncor2/1.6.4</code></li>
+<li><code>mummer4/4.0.0rc1</code></li>
+<li><code>ncbi-toolkit/26_0_1</code></li>
+<li><code>octopus/16.2</code></li>
+<li><code>py-metaphlan/4.2.4</code></li>
+<li><code>satsuma2/2021-03-04</code></li>
+<li><code>shoremap/3.6</code></li>
+<li><code>slim/4.0.1</code></li>
+<li><code>tophat/2.1.2</code></li>
+<li><code>trinity/2.15.1.FULL</code></li>
+<li><code>unblur/1.0.2</code></li>
+<li><code>usearch/11.0.667</code></li>
+</ul>
+<p>The following were previously installed only as dependencies, and now have modules of their own:</p>
+<ul>
+<li><code>cp2k/2024.1</code>, <code>cp2k/2026.2</code></li>
+<li><code>dealii/9.7.1</code></li>
+<li><code>patchelf/0.17.2</code></li>
+</ul>
+<p>The following Perl modules are also new:</p>
+<ul>
+<li><code>perl-archive-zip/1.68</code></li>
+<li><code>perl-bio-db-hts/3.01</code></li>
+<li><code>perl-bio-eutilities/1.77</code></li>
+<li><code>perl-bio-searchio-hmmer/1.7.3</code></li>
+<li><code>perl-clone/0.46</code></li>
+<li><code>perl-config-general/2.65</code></li>
+<li><code>perl-datetime/1.65</code></li>
+<li><code>perl-dbd-sqlite/1.74</code></li>
+<li><code>perl-dbi/1.645</code></li>
+<li><code>perl-file-copy-recursive/0.45</code></li>
+<li><code>perl-file-slurp/9999.32</code></li>
+<li><code>perl-file-which/1.27</code></li>
+<li><code>perl-gd/2.81</code></li>
+<li><code>perl-gdgraph/1.4308</code></li>
+<li><code>perl-graph/0.9704</code></li>
+<li><code>perl-io-socket-ssl/2.089</code></li>
+<li><code>perl-ipc-run/20231003.0</code></li>
+<li><code>perl-json/4.10</code></li>
+<li><code>perl-json-xs/4.03</code></li>
+<li><code>perl-list-moreutils/0.430</code></li>
+<li><code>perl-lwp-protocol-https/6.14</code></li>
+<li><code>perl-math-cdf/0.1</code></li>
+<li><code>perl-mce/1.889</code></li>
+<li><code>perl-module-build/0.4234</code></li>
+<li><code>perl-path-tiny/0.146</code></li>
+<li><code>perl-set-intervaltree/0.10</code></li>
+<li><code>perl-set-intspan/1.19</code></li>
+<li><code>perl-sort-naturally/1.03</code></li>
+<li><code>perl-statistics-descriptive/3.0800</code></li>
+<li><code>perl-svg/2.87</code></li>
+<li><code>perl-template-toolkit/3.101</code></li>
+<li><code>perl-term-readline-gnu/1.46</code></li>
+<li><code>perl-text-csv/2.04</code></li>
+<li><code>perl-try-tiny/0.31</code></li>
+<li><code>perl-uri/5.08</code></li>
+<li><code>perl-xml-libxml/2.0210</code></li>
+<li><code>perl-xml-simple/2.25</code></li>
+<li><code>perl-xml-twig/3.52</code></li>
+<li><code>perl-yaml/1.30</code></li>
+<li><code>perl-yaml-libyaml/0.89</code></li>
+</ul>
 
 
 
