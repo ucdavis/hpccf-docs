@@ -6,11 +6,11 @@ Franklin's MMG and MCB stakeholders have kindly donated 10TB of storage space fo
 
 ## alphafold2
 
-The core [alphafold2](software/alphafold.md) databases are in the `alphafold` subdirectory, including *uniref30*, *uniref90*, *uniprot*, *mgnify*, all relevant *pdb* databases, and alphafold's models. The provided alphafold wrapper script sets these locations automatically.
+The core alphafold2 databases are in the `alphafold` subdirectory, including *uniref30*, *uniref90*, *uniprot*, *mgnify*, all relevant *pdb* databases, and alphafold's models. The provided alphafold wrapper script sets these locations automatically.
 
 ## CryoEM
 
-Databases for [relion](software/cryoem.md#relion) and related tools like *deepemhancer* are available as well. These locations are automatically configured by the relion modules.
+Databases for [relion](../software/cryoem.md#relion) and related tools like *deepemhancer* are available as well. These locations are automatically configured by the relion modules.
 
 ## NCBI Blast
 
