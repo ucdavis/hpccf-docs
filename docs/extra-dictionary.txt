@@ -540,6 +540,7 @@ chaco
 chai
 chameleon
 changa
+changelog
 channelflow
 chaparral
 chapel
