@@ -20,6 +20,7 @@ nav:
           - About: software/index.md
           - Apptainer: software/apptainer.md
           - Conda and Python: software/conda.md
+          - Cryo-EM: software/cryoem.md
           - Development: software/developing.md
           - Module System: software/modules.md
           - Open OnDemand: software/ondemand.md
@@ -43,9 +44,7 @@ nav:
       - Job Scheduling: franklin/scheduling.md
       - Resources: franklin/resources.md
       - Software:
-          - alphafold: franklin/software/alphafold.md
           - cryo-EM: franklin/software/cryoem.md
-          - Modules: franklin/software/modules.md
       - Databases: franklin/databases.md
       - Storage: franklin/storage.md
   - Hive:
@@ -122,8 +121,6 @@ plugins:
       known_words: extra-dictionary.txt
       # ignore words in <code> tags
       ignore_code: true
-      skip_files:
-        - franklin/software/modules.md
 
 extra:
   spack_modulefiles_path: spack-ucdavis/modulefiles/hpccf/franklin/
